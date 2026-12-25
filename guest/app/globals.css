@@ -1,0 +1,32 @@
+:root { --pine: #0f3b30; --snow: #f3f7f4; --gold: #f2c14e; --berry: #c8324a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--pine); color: var(--snow);
+       font: 16px/1.45 system-ui, sans-serif; }
+main { max-width: 420px; margin: 0 auto; text-align: center;
+       padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); }
+h1 { font: 600 24px/1.25 Unbounded, system-ui, sans-serif; margin: 0 0 56px; }
+form { display: flex; flex-direction: column; gap: 14px; }
+
+.bauble { position: relative; align-self: center; width: 232px; height: 232px; border-radius: 50%;
+          border: 6px solid var(--gold); background: var(--berry); cursor: pointer;
+          display: grid; place-items: center; transform-origin: 50% -48px; }
+.bauble::before { content: ""; position: absolute; bottom: calc(100% + 4px); width: 48px; height: 22px;
+                  background: var(--gold); border-radius: 5px 5px 0 0; }
+.bauble::after { content: ""; position: absolute; bottom: calc(100% + 26px); width: 2px; height: 22px;
+                 background: var(--gold); }
+.bauble img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.bauble span { font: 600 16px Unbounded, system-ui, sans-serif; }
+.bauble input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.bauble:focus-within { outline: 3px solid var(--snow); outline-offset: 4px; }
+.swing { animation: swing 2.4s ease-out; }
+@keyframes swing { 20% { rotate: 9deg; } 45% { rotate: -6deg; } 70% { rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .swing { animation: none; } }
+
+.hint { margin: 0; opacity: .75; font-size: 14px; }
+.name, button { font: inherit; font-size: 18px; padding: 14px 16px; border-radius: 12px; border: 0; }
+.name { background: var(--snow); color: #10241e; margin-top: 8px; }
+.consent { display: flex; gap: 10px; text-align: left; font-size: 14px; }
+.consent input { width: 22px; height: 22px; flex: none; accent-color: var(--gold); }
+button { background: var(--gold); color: #10241e; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+.error { color: #ffb4bd; margin: 0; }
